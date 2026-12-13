@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tiju's personal portfolio website">
+    <title>Tiju | Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: #222;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+        }
+        header {
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #222;
+        }
+        .logo span {
+            color: black;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #555;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #536dfe;
+        }
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        .hero {
+            max-width: 1100px;
+            min-height: 570px;
+            margin: auto;
+            padding: 70px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-content {
+            max-width: 600px;
+        }
+        .intro {
+            color: #536dfe;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+        .hero h1 {
+            font-size: 70px;
+            margin: 10px 0;
+        }
+        .hero h2 {
+            font-size: 25px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            color: #777;
+        }
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e9edff;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            background: #536dfe;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            margin: 25px 10px 0 0;
+            border: 1px solid #536dfe;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #354fcf;
+        }
+        .btn-outline {
+            background: white;
+            color: #536dfe;
+        }
+        .btn-outline:hover {
+            background: #f1f3ff;
+        }
+        section:not(.hero) {
+            padding: 75px 20px;
+        }
+        .section-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        .section-description {
+            text-align: center;
+            color: #777;
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+        .highlight {
+            color: #536dfe;
+        }
+        #about {
+            background: #f7f8fc;
+        }
+        .about-box {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+        .about-box h3 {
+            margin: 15px 0 8px;
+        }
+        .about-box h3:first-child {
+            margin-top: 0;
+        }
+        .about-box p {
+            color: #777;
+        }
+        .about-box ul {
+            padding-left: 25px;
+            color: #777;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .skill-card {
+            padding: 30px 22px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #00000010;
+        }
+        .skill-card h3 {
+            color: #536dfe;
+            margin-bottom: 12px;
+        }
+        .skill-card p {
+            color: #777;
+        }
+        #projects {
+            background: #f7f8fc;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .project-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #00000010;
+        }
+        .project-number {
+            color: #536dfe;
+            font-size: 35px;
+            font-weight: bold;
+        }
+        .project-card h3 {
+            margin: 15px 0;
+        }
+        .project-card p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+        .project-tag {
+            background: #edf0ff;
+            color: #536dfe;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+        .contact-info p {
+            color: #777;
+            margin: 15px 0;
+        }
+        .contact-form {
+            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-form label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid #cdd5ff;
+            border-color: #536dfe;
+        }
+        .contact-form button {
+            margin-top: 20px;
+        }
+        #formMessage {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        footer {
+            background: #f7f8fc;
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+                border-bottom: 1px solid #eee;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 50px;
+            }
+            .hero h1 {
+                font-size: 50px;
+            }
+            .hero h2 {
+                font-size: 21px;
+            }
+            .hero-image {
+                width: 180px;
+                height: 180px;
+                font-size: 70px;
+            }
+            .skills-grid,
+            .projects-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">Tiju Thomas<span>.</span></a>
+            <button class="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">☰</button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="intro">HELLO, MY NAME IS</p>
+            <h1>Tiju Thomas</h1>
+            <h2>I'm a Student & Web Developer</h2>
+            <p>
+                Welcome to my personal portfolio website.
+                I am very passionate about technology, creativity
+                and learning new things.
+            </p>
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+        <div class="hero-image">
+            T
+        </div>
+    </section>
+    <section id="about">
+        <div class="section-container">
+            <h2 class="section-title">
+                About <span class="highlight">Me</span>
+            </h2>
+            <p class="section-description">
+                Get to know more about me, my background and my goals.
+            </p>
+            <div class="about-box">
+                <h3>Who Am I?</h3>
+                <p>
+                    Hello! My name is Tiju Thomas. I am a student interested
+                    in developing skills and technology. I enjoy learning
+                    new skills and like to exploring different areas of
+                    the world.
+                </p>
+                <h3>My Education</h3>
+                <p>
+                    First-year undergraduate building a strong academic 
+                    foundation in core programming, problem-solving,
+                    and modern software development principles.
+                </p>
+                <h3>My Interests</h3>
+                <ul>
+                    <li>Web Development</li>
+                    <li>Software Development</li>
+                    <li>Learning New Skills</li>
+                    <li>Building Practical Programming Skills</li>
+                </ul>
+                <h3>My Goal</h3>
+                <p>
+                    Building useful digital products through 
+                    clean code and continuous learning.
+                    Focused on turning ideas into impactful,
+                    real-world solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section id="skills">
+        <div class="section-container">
+            <h2 class="section-title">
+                My <span class="highlight">Skills</span>
+            </h2>
+            <p class="section-description">
+                These are some of the skills I have learned
+                and am currently developing.
+            </p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML5</h3>
+                    <p>Creating website structures using HTML.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>CSS3</h3>
+                    <p>Designing websites using colours, layouts and styles.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Adding interactivity and functionality to websites.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projects">
+        <div class="section-container">
+            <h2 class="section-title">
+                My <span class="highlight">Projects</span>
+            </h2>
+            <p class="section-description">
+                Some examples of projects related to my
+                interest in web development.
+            </p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-number">01</div>
+                    <h3>Personal Portfolio Website</h3>
+                    <p>
+                        A personal website created using HTML,
+                        CSS and JavaScript to showcase my profile,
+                        skills and projects.
+                    </p>
+                    <span class="project-tag">
+                        HTML · CSS · JavaScript
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <div class="section-container">
+            <h2 class="section-title">
+                Contact <span class="highlight">Me</span>
+            </h2>
+            <p class="section-description">
+                Have a question or want to connect?
+                Feel free to send me a message.
+            </p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>
+                        I would be happy to hear from you.
+                        Feel free to contact me.
+                    </p>
+                    <p><strong>Name:</strong> Tiju Thomas</p>
+                    <p>
+                        <strong>Email id:</strong>
+                        tijumthomas7100@gmail.com
+                    </p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                        minlength="2">
+                    <label for="email">Your Email Id</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email id"
+                        required>
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Write your message"
+                        required
+                        minlength="10"></textarea>
+                    <button type="submit" class="btn">
+                        Submit Message
+                    </button>
+                    <p id="formMessage"
+                       role="status"
+                       aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>
+            © <span id="year"></span> Tiju Thomas.
+            All Rights Reserved.
+        </p>
+        <p>Designed using HTML, CSS and JavaScript.</p>
+    </footer>
+    <script>
+        const menuButton = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        menuButton.addEventListener("click", function() {
+            const isOpen = navLinks.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.textContent = isOpen ? "✕" : "☰";
+        });
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.textContent = "☰";
+            });
+        });
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+        const contactForm = document.getElementById("contactForm");
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+            const feedback = document.getElementById("formMessage");
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (name.length < 2) {
+                feedback.textContent = "Please enter a valid name.";
+                feedback.style.color = "red";
+            }
+            else if (!emailPattern.test(email)) {
+                feedback.textContent = "Please enter a valid email.";
+                feedback.style.color = "red";
+            }
+            else if (message.length < 10) {
+                feedback.textContent =
+                    "Message must contain at least 10 characters.";
+                feedback.style.color = "red";
+            }
+            else {
+                feedback.textContent =
+                    "Form submitted successfully! (Demo only. No email was sent.)";
+                feedback.style.color = "green";
+                contactForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
